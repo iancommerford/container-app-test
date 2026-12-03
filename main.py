@@ -47,8 +47,41 @@ def get_results():
         ]
     }
 
-@app.get("/export-csv")
-def export_csv(type: str = "All"):
+@app.get("/new-outage")
+def new_outage(type: str = "All"):
+    ######## PUT NEW OUTAGE IN #########
+    """
+    CREATE TABLE [planned_outage] (
+      [id] int PRIMARY KEY NOT NULL,
+      [annual_maintenance_plan_id] int,
+      [title] nvarchar(255),
+      [description] nvarchar(255),
+      [planned_start] datetime2,
+      [planned_end] datetime2,
+      [actual_start] datetime2,
+      [actual_end] datetime2,
+      [notified] datetime2
+    )
+    """
+    id = random.randint(1, 10000)
+    plan_id = id
+    title="'circuit breaker'"
+    description = "'general maintenance'"
+    planned_start = "'2029-07-01T09:00:00.00'"
+    planned_end = "'2029-07-01T15:00:00.00'"
+    actual_start = "'2029-07-01T10:00:00.00'"
+    actual_end = "'2029-07-01T14:00:00.00'"
+    notified = "'2029-01-01T12:00:00.00'"
+    sql_query = f"INSERT [dbo].[planned_outage] ([id],[annual_maintenance_plan_id],[title],[description],[planned_start],[planned_end],[actual_start],[actual_end],[notified]) VALUES ({id},{plan_id},{title},{description},{planned_start},{planned_end},{actual_start},{actual_end},{notified})"
     conn = pyodbc.connect(CONN_STR)
-    # Query Azure SQL using the selected filter
-    ...
+    cursor = conn.cursor()
+    try:
+        cursor = conn.cursor()
+        cursor.execute(sql_query)
+        conn.commit()
+        print("Success")
+    except pyodbc.Error as e:
+        print("SQL ERROR:", e)
+        conn.rollback()
+    conn.close()
+        ...
