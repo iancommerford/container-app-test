@@ -1,6 +1,25 @@
 from fastapi import FastAPI
 from scipy.optimize import minimize_scalar
 
+################################
+server = "noprtest.database.windows.net"
+database = "nopr"
+pwd = "Integral01"
+sql_username = "CloudSA531ce042"
+
+CONN_STR = (
+    "DRIVER={ODBC Driver 18 for SQL Server};"
+    "SERVER=tcp:noprtest.database.windows.net,1433;"
+    "DATABASE=nopr;"
+    f"UID={sql_username};"
+    f"PWD={pwd};"
+    "Authentication=SqlPassword;"
+    "Encrypt=yes;"
+    "TrustServerCertificate=no;"
+    "Connection Timeout=30;"
+)
+################################
+
 app = FastAPI()
 
 @app.get("/")
@@ -27,3 +46,9 @@ def get_results():
             {"Bus": 1003, "Voltage": 1.01, "Angle": 9.1}
         ]
     }
+
+@app.get("/export-csv")
+def export_csv(type: str = "All"):
+    conn = pyodbc.connect(CONN_STR)
+    # Query Azure SQL using the selected filter
+    ...
