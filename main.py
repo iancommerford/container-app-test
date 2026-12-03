@@ -48,7 +48,7 @@ def get_results():
     }
 
 @app.get("/new-outage")
-def new_outage(type: str = "All"):
+def new_outage(id: int=-1):
     ######## PUT NEW OUTAGE IN #########
     """
     CREATE TABLE [planned_outage] (
@@ -63,7 +63,8 @@ def new_outage(type: str = "All"):
       [notified] datetime2
     )
     """
-    id = random.randint(1, 10000)
+    if id == -1:
+        id = random.randint(1, 10000)
     plan_id = id
     title="'circuit breaker'"
     description = "'general maintenance'"
