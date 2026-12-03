@@ -85,4 +85,3 @@ def new_outage(id: int=-1):
         print("SQL ERROR:", e)
         conn.rollback()
     conn.close()
-        ...
