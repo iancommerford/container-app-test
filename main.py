@@ -1,3 +1,4 @@
+import pyodbc
 import random
 from fastapi import FastAPI
 from scipy.optimize import minimize_scalar
