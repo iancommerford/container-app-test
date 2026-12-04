@@ -55,6 +55,16 @@ def get_results():
         ]
     }
 
+@app.get("/planned-outages")
+def get_planned_outages():
+    return {
+        "data": [
+            {"Bus": 1001, "Voltage": 1.02, "Angle": 10.5},
+            {"Bus": 1002, "Voltage": 0.98, "Angle": 8.2},
+            {"Bus": 1003, "Voltage": 1.01, "Angle": 9.1}
+        ]
+    }
+
 @app.get("/upload-page", response_class=HTMLResponse)
 def upload_page():
     return """
