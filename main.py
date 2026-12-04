@@ -74,7 +74,7 @@ def get_planned_outages():
     ]
     list_results = []
     for row in rows:
-        list_results.append(dict(zip(row)))
+        list_results.append(dict(zip(fields,row)))
     # (5, 5, 'circuit breaker', 'general maintenance', datetime.datetime(2029, 7, 1, 9, 0), datetime.datetime(2029, 7, 1, 15, 0), datetime.datetime(2029, 7, 1, 10, 0), datetime.datetime(2029, 7, 1, 14, 0), datetime.datetime(2029, 1, 1, 12, 0))
     return {
         "data": list_results
