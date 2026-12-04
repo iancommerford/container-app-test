@@ -3,7 +3,7 @@ import random
 from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
-from scipy.optimize import minimize_scalar
+# from scipy.optimize import minimize_scalar
 
 ################################
 server = "noprtest.database.windows.net"
