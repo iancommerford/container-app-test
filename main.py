@@ -26,7 +26,7 @@ CONN_STR = (
 app = FastAPI()
 
 class InputData(BaseModel):
-    id: int
+    outage_id: int
 
 @app.get("/")
 def home():
