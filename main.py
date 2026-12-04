@@ -1,6 +1,6 @@
 import pyodbc
 import random
-from fastapi import FastAPI
+from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from scipy.optimize import minimize_scalar
