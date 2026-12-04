@@ -61,15 +61,23 @@ def get_planned_outages():
     cursor = conn.cursor()
     cursor.execute("SELECT TOP 1000 * FROM [planned_outage]")
     rows = cursor.fetchall()
+    fields = [
+    "id",
+    "plan_id",
+    "title",
+    "description",
+    "planned_start",
+    "planned_end",
+    "actual_start",
+    "actual_end",
+    "notified"
+    ]
+    list_results = []
     for row in rows:
-        print(row)
+        list_results.append(dict(zip(row)))
     # (5, 5, 'circuit breaker', 'general maintenance', datetime.datetime(2029, 7, 1, 9, 0), datetime.datetime(2029, 7, 1, 15, 0), datetime.datetime(2029, 7, 1, 10, 0), datetime.datetime(2029, 7, 1, 14, 0), datetime.datetime(2029, 1, 1, 12, 0))
     return {
-        "data": [
-            {"Bus": 1001, "Voltage": 1.02, "Angle": 10.5},
-            {"Bus": 1002, "Voltage": 0.98, "Angle": 8.2},
-            {"Bus": 1003, "Voltage": 1.01, "Angle": 9.1}
-        ]
+        "data": list_results
     }
 
 @app.get("/upload-page", response_class=HTMLResponse)
