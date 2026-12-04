@@ -57,6 +57,13 @@ def get_results():
 
 @app.get("/planned-outages")
 def get_planned_outages():
+    conn = pyodbc.connect(CONN_STR)
+    cursor = conn.cursor()
+    cursor.execute("SELECT TOP 1000 * FROM [planned_outage]")
+    rows = cursor.fetchall()
+    for row in rows:
+        print(row)
+    # (5, 5, 'circuit breaker', 'general maintenance', datetime.datetime(2029, 7, 1, 9, 0), datetime.datetime(2029, 7, 1, 15, 0), datetime.datetime(2029, 7, 1, 10, 0), datetime.datetime(2029, 7, 1, 14, 0), datetime.datetime(2029, 1, 1, 12, 0))
     return {
         "data": [
             {"Bus": 1001, "Voltage": 1.02, "Angle": 10.5},
