@@ -1,6 +1,7 @@
 import pyodbc
 import random
 from fastapi import FastAPI
+from pydantic import BaseModel
 from scipy.optimize import minimize_scalar
 
 ################################
@@ -23,6 +24,9 @@ CONN_STR = (
 ################################
 
 app = FastAPI()
+
+class InputData(BaseModel):
+    id: int
 
 @app.get("/")
 def home():
@@ -49,8 +53,8 @@ def get_results():
         ]
     }
 
-@app.get("/new-outage")
-def new_outage(id: int=-1):
+@app.post("/new-outage")
+def new_outage(data: InputData):
     ######## PUT NEW OUTAGE IN #########
     """
     CREATE TABLE [planned_outage] (
@@ -65,6 +69,7 @@ def new_outage(id: int=-1):
       [notified] datetime2
     )
     """
+    id = data.outage_id
     if id == -1:
         id = random.randint(1, 10000)
     plan_id = id
