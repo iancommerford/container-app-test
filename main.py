@@ -1,6 +1,7 @@
 import pyodbc
 import random
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from scipy.optimize import minimize_scalar
 
@@ -51,6 +52,41 @@ def get_results():
             {"Bus": 1002, "Voltage": 0.98, "Angle": 8.2},
             {"Bus": 1003, "Voltage": 1.01, "Angle": 9.1}
         ]
+    }
+
+@app.get("/upload-page", response_class=HTMLResponse)
+def upload_page():
+    return """
+    <html>
+    <body>
+        <h2>Upload CSV File</h2>
+        <form action="/upload-csv"
+              method="post"
+              enctype="multipart/form-data">
+            <input type="file"
+                   name="file"
+                   accept=".csv"
+                   required>
+            <br><br>
+            <button type="submit">
+                Upload CSV
+            </button>
+        </form>
+    </body>
+    </html>
+    """
+
+# Receive CSV and load into pandas
+@app.post("/upload-csv")
+def upload_csv(file: UploadFile = File(...)):
+    # Read CSV directly into pandas
+    df = pd.read_csv(file.file)
+    # Process DataFrame
+    print(df.head())
+    # Return
+    return {
+        "success": True,
+        "rows": len(df)
     }
 
 @app.post("/new-outage")
