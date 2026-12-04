@@ -1,4 +1,5 @@
 fastapi
-uvicorn
-scipy
+pydantic
 pyodbc
+scipy
+uvicorn
