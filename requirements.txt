@@ -1,5 +1,5 @@
 fastapi
 pydantic
 pyodbc
-scipy
+python-multipart
 uvicorn
