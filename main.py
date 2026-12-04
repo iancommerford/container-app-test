@@ -1,3 +1,4 @@
+import pandas as pd
 import pyodbc
 import random
 from fastapi import FastAPI, File, UploadFile
